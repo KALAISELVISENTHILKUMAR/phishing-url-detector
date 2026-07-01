@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+detector/phish_model.joblib
+.DS_Store
+*.egg-info/
+.idea/
+.vscode/

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhishGuard — Phishing URL Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ PhishGuard</h1>
+        <p class="subtitle">Paste a URL below to check if it looks like phishing.</p>
+
+        <form method="POST" class="check-form">
+            <input
+                type="text"
+                name="url"
+                placeholder="e.g. http://paypal-secure-login.verify-account.tk"
+                value="{{ result.url if result else '' }}"
+                required
+            />
+            <button type="submit">Check URL</button>
+        </form>
+
+        {% if error %}
+            <div class="alert error">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+            <div class="result-card {{ 'phishing' if result.is_phishing else 'legit' }}">
+                <h2>
+                    {% if result.is_phishing %}
+                        ⚠️ Likely PHISHING
+                    {% else %}
+                        ✅ Looks Legitimate
+                    {% endif %}
+                </h2>
+                <p class="confidence">Confidence: {{ "%.1f"|format(result.confidence * 100) }}%</p>
+
+                {% if result.reasons %}
+                    <h3>Risk factors detected:</h3>
+                    <ul>
+                        {% for reason in result.reasons %}
+                            <li>{{ reason }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No obvious risk factors detected.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <footer>
+            <p>Static/lexical analysis only — no request is made to the checked URL. For education/demo use.</p>
+        </footer>
+    </div>
+</body>
+</html>
